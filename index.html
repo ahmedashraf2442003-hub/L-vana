@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2dfb5">
+<meta name="description" content="Lévana — thoughtfully selected pieces for your everyday style.">
+<title>Lévana | New Collection</title>
+<style>
+:root{--cream:#f4e2bc;--cream2:#fbf6ec;--wine:#681d2a;--ink:#292321;--muted:#857a70;--line:#e8ddce;--white:#fffdf9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream2);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}
+.topbar{background:var(--wine);color:#fff;text-align:center;padding:9px 12px;font-size:11px;letter-spacing:1.5px}
+header{background:var(--cream);padding:18px 20px 16px;text-align:center;border-bottom:1px solid #e6d3aa}
+.brand{font-family:Georgia,'Times New Roman',serif;color:var(--wine);font-size:clamp(42px,8vw,62px);letter-spacing:-2px;line-height:1}
+.tagline{font-family:Georgia,serif;color:#76524b;font-size:12px;letter-spacing:3px;margin-top:8px;text-transform:uppercase}
+nav{display:flex;justify-content:center;gap:25px;padding:14px 10px;background:#fffaf1;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+nav a{color:var(--wine);text-decoration:none}
+.hero{max-width:1180px;margin:24px auto 18px;padding:0 18px}
+.hero-inner{background:var(--cream);padding:36px 22px;text-align:center;border:1px solid #ead7b1}
+.eyebrow{font-size:10px;letter-spacing:3px;color:var(--wine);text-transform:uppercase}
+.hero h1{font-family:Georgia,serif;font-size:clamp(34px,7vw,56px);font-weight:400;color:var(--wine);margin:13px 0}
+.hero p{color:#68574d;font-family:Georgia,serif;font-size:16px;margin:0}
+.section-head{text-align:center;margin:36px 0 22px;padding:0 16px}
+.section-head h2{font-family:Georgia,serif;font-weight:400;color:var(--wine);font-size:30px;margin:0 0 8px}
+.section-head p{font-size:12px;color:var(--muted);margin:0;letter-spacing:.4px}
+.grid{max-width:1180px;margin:0 auto;padding:0 18px 60px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{background:var(--white);border:1px solid var(--line);min-width:0;position:relative}
+.photo-wrap{position:relative;aspect-ratio:4/5;background:#eee5d9;overflow:hidden}
+.photo-wrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s}
+.card:hover .photo-wrap img{transform:scale(1.025)}
+.pill{position:absolute;top:12px;left:12px;background:var(--cream);color:var(--wine);font-size:9px;letter-spacing:1.2px;padding:7px 9px;text-transform:uppercase}
+.card-info{padding:16px}
+.card h3{font-family:Georgia,serif;font-size:19px;font-weight:400;color:var(--wine);margin:0 0 8px;min-height:42px}
+.price{font-size:14px;font-weight:700;letter-spacing:.5px}
+.meta{font-size:11px;color:var(--muted);line-height:1.7;margin:8px 0 14px;min-height:35px}
+.actions{display:flex;gap:8px}
+.btn{border:1px solid var(--wine);padding:11px 12px;font-size:10px;letter-spacing:1px;text-transform:uppercase;flex:1}
+.btn.primary{background:var(--wine);color:white}.btn.secondary{background:transparent;color:var(--wine)}
+footer{background:var(--wine);color:#fff;padding:35px 18px;text-align:center}
+footer .footbrand{font:38px Georgia,serif;color:var(--cream)}
+footer p{font-size:11px;letter-spacing:1px;color:#eadccf}
+.cart-fab{position:fixed;right:16px;bottom:16px;z-index:5;background:var(--wine);color:#fff;border:0;border-radius:50px;padding:14px 18px;box-shadow:0 5px 22px #0002;font-size:12px}
+.count{display:inline-flex;align-items:center;justify-content:center;background:var(--cream);color:var(--wine);width:20px;height:20px;border-radius:50%;margin-left:7px;font-weight:bold}
+.overlay{display:none;position:fixed;inset:0;background:#1b1413a8;z-index:10;align-items:flex-end;justify-content:center;padding:12px}
+.overlay.show{display:flex}
+.modal{background:var(--cream2);width:min(620px,100%);max-height:92vh;overflow:auto;padding:22px;position:relative;border:1px solid var(--cream)}
+.close{position:absolute;right:14px;top:10px;border:0;background:none;font-size:25px;color:var(--wine)}
+.modal h2{font:28px Georgia,serif;color:var(--wine);margin:0 30px 7px 0}.modal-photo{width:100%;max-height:310px;overflow:hidden;background:#eee5d9;margin:10px 0 16px}.modal-photo img{display:block;width:100%;height:310px;object-fit:contain}
+.modal-price{font-weight:bold;margin-bottom:18px}
+.field{margin:14px 0}.field label{display:block;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--wine);margin-bottom:7px}
+.field select,.field input{width:100%;padding:12px;border:1px solid var(--line);background:white;color:var(--ink);border-radius:0}
+.qty{display:flex;align-items:center;gap:12px}.qty button{width:35px;height:35px;background:var(--cream);border:1px solid var(--line);color:var(--wine);font-size:18px}.qty span{min-width:20px;text-align:center}
+.modal-actions{display:flex;gap:10px;margin-top:20px}.modal-actions button{padding:14px;border:1px solid var(--wine);flex:1;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.cart-list{margin:15px 0;border-top:1px solid var(--line)}.cart-row{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-size:12px}.cart-row small{display:block;color:var(--muted);margin-top:4px}.remove{border:0;background:none;color:var(--wine);text-decoration:underline;font-size:11px}
+.total{display:flex;justify-content:space-between;font-weight:bold;padding:15px 0;font-size:15px}
+.note{font-size:11px;color:var(--muted);line-height:1.6}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding:0 12px 45px}.card-info{padding:12px}.card h3{font-size:17px}.btn{padding:10px 7px;font-size:9px}.hero{margin-top:14px}}
+@media(max-width:480px){.grid{gap:10px}.card h3{font-size:15px;min-height:36px}.meta{font-size:10px}.price{font-size:13px}.actions{flex-direction:column}.hero-inner{padding:30px 14px}nav{gap:15px;font-size:10px}}
+</style>
+</head>
+<body>
+<div class="topbar">A LITTLE ELEGANCE IN EVERY DETAIL</div>
+<header>
+  <div class="brand">Lévana</div>
+  <div class="tagline">Everyday, beautifully</div>
+</header>
+<nav><a href="#collection">Collection</a><a href="#about">Our Story</a><a href="#contact">Contact</a></nav>
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">The new collection</div>
+    <h1>Pieces to love, moments to keep.</h1>
+    <p>Discover your next favourite look.</p>
+  </div>
+</section>
+<div class="section-head" id="collection">
+  <h2>Shop the Collection</h2>
+  <p>Explore the latest pieces from Lévana</p>
+</div>
+<main class="grid" id="products"></main>
+<section class="section-head" id="about">
+  <h2>Made for your moments</h2>
+  <p>Thoughtful styles, timeless details, and a little everyday luxury.</p>
+</section>
+<footer id="contact"><div class="footbrand">Lévana</div><p>For orders & enquiries · WhatsApp 01275485332</p><p>© <span id="year"></span> Lévana. All rights reserved.</p></footer>
+<button class="cart-fab" onclick="openCart()">Your Bag <span class="count" id="cartCount">0</span></button>
+
+<div class="overlay" id="productOverlay" onclick="backdropClose(event,'productOverlay')">
+ <div class="modal">
+  <button class="close" onclick="closeModal('productOverlay')">×</button>
+  <h2 id="modalName"></h2><div class="modal-price" id="modalPrice"></div><div class="modal-photo"><img id="modalImage" src="" alt=""></div>
+  <div class="field" id="colorField"><label for="colorSelect">Color</label><select id="colorSelect"></select></div>
+  <div class="field" id="sizeField"><label for="sizeSelect">Size</label><select id="sizeSelect"></select></div>
+  <div class="field"><label>Quantity</label><div class="qty"><button onclick="changeQty(-1)">−</button><span id="qty">1</span><button onclick="changeQty(1)">+</button></div></div>
+  <div class="modal-actions"><button class="primary" onclick="addToCart()">Add to bag</button><button class="secondary" onclick="closeModal('productOverlay')">Continue shopping</button></div>
+  <p class="note">If a color or size is not listed, please confirm availability with us on WhatsApp.</p>
+ </div>
+</div>
+<div class="overlay" id="cartOverlay" onclick="backdropClose(event,'cartOverlay')">
+ <div class="modal">
+  <button class="close" onclick="closeModal('cartOverlay')">×</button>
+  <h2>Your Bag</h2><div class="cart-list" id="cartList"></div>
+  <div class="total"><span>Total</span><span id="cartTotal">0 EGP</span></div>
+  <div class="field"><label for="customerName">Your name</label><input id="customerName" placeholder="Name"></div>
+  <div class="field"><label for="customerAddress">Delivery area / address</label><input id="customerAddress" placeholder="Area and address"></div>
+  <div class="field"><label for="customerPhone">Phone number</label><input id="customerPhone" placeholder="Your phone number" inputmode="tel"></div>
+  <button class="btn primary" style="width:100%;padding:15px" onclick="checkout()">Complete order on WhatsApp</button>
+  <p class="note">Your order details will be sent to Lévana on WhatsApp. Delivery fees can be confirmed in chat.</p>
+ </div>
+</div>
+<script>
+const products = [
+ {id:1,name:"Heart Cardigan",price:950,images:["assets/heart-red.jpg","assets/heart-brown.jpg","assets/heart-navy.jpg"],colors:["Red","Brown","Navy"],sizes:["Medium","Large"],tag:"Cardigan"},
+ {id:2,name:"Mini Trench Coat",price:1150,images:["assets/trench-beige.jpg","assets/trench-olive.jpg","assets/trench-brown.jpg"],colors:["Beige","Olive","Brown"],sizes:["Small","Medium","Large"],tag:"Outerwear"},
+ {id:3,name:"Striped Sweater with Scarf",price:950,images:["assets/striped-sweater.jpg"],colors:["Red / Grey Stripe"],sizes:["One Size"],tag:"Knitwear"},
+ {id:4,name:"Bambi Jacket",price:1350,images:["assets/bambi-jacket.jpg"],colors:["Brown (shown)"],sizes:["Small","Medium","Large"],tag:"Jacket"},
+ {id:5,name:"Coffee Croissant Pajama",price:1250,images:["assets/coffee-croissant-pajama.jpg"],colors:["As shown"],sizes:["Please confirm"],tag:"Three-piece set",details:"Top · Pants · Robe + Belt"},
+ {id:6,name:"Three-Piece Heart Pajama Set",price:1250,images:["assets/heart-pajama.jpg"],colors:["Pink / White"],sizes:["Small","Medium","Large"],tag:"Three-piece set",details:"Top · Pants · Robe + Belt"},
+ {id:7,name:"Three-Piece Avocado Pajama Set",price:1250,images:["assets/avocado-pajama.jpg"],colors:["As shown"],sizes:["Small","Medium","Large"],tag:"Three-piece set",details:"Top · Pants · Robe + Belt"}
+];
+let selected=null, quantity=1, cart=[];
+const money=n=>n.toLocaleString("en-US")+" EGP";
+function renderProducts(){
+ document.getElementById("products").innerHTML=products.map(p=>`
+ <article class="card">
+  <div class="photo-wrap"><img src="${p.images[0]}" alt="${p.name}" loading="lazy"><span class="pill">${p.tag}</span></div>
+  <div class="card-info"><h3>${p.name}</h3><div class="price">${money(p.price)}</div>
+  <div class="meta">${p.details||("Colors: "+p.colors.join(", "))}<br>Sizes: ${p.sizes.join(", ")}</div>
+  <div class="actions"><button class="btn primary" onclick="openProduct(${p.id})">Choose options</button><button class="btn secondary" onclick="quickOrder(${p.id})">Order</button></div></div>
+ </article>`).join("");
+}
+function openProduct(id){
+ selected=products.find(p=>p.id===id);quantity=1;
+ document.getElementById("modalName").textContent=selected.name;
+ document.getElementById("modalPrice").textContent=money(selected.price);
+ document.getElementById("modalImage").src=selected.images[0];document.getElementById("modalImage").alt=selected.name;
+ fillSelect("colorSelect",selected.colors);fillSelect("sizeSelect",selected.sizes);
+ document.getElementById("colorSelect").onchange=()=>{const idx=selected.colors.indexOf(document.getElementById("colorSelect").value);document.getElementById("modalImage").src=selected.images[idx]||selected.images[0];};
+ document.getElementById("qty").textContent=quantity;
+ document.getElementById("productOverlay").classList.add("show");
+}
+function fillSelect(id,items){document.getElementById(id).innerHTML=items.map((x,i)=>`<option value="${x}">${x}</option>`).join("");}
+function changeQty(n){quantity=Math.max(1,quantity+n);document.getElementById("qty").textContent=quantity;}
+function addToCart(){
+ const color=document.getElementById("colorSelect").value,size=document.getElementById("sizeSelect").value;
+ const old=cart.find(x=>x.id===selected.id&&x.color===color&&x.size===size);
+ if(old)old.qty+=quantity;else cart.push({id:selected.id,name:selected.name,price:selected.price,color,size,qty:quantity});
+ closeModal("productOverlay");updateCart();
+}
+function quickOrder(id){openProduct(id);}
+function updateCart(){
+ document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);
+ document.getElementById("cartList").innerHTML=cart.length?cart.map((x,i)=>`<div class="cart-row"><div><strong>${x.name}</strong><small>${x.color} · ${x.size} · Qty ${x.qty}</small><small>${money(x.price*x.qty)}</small></div><button class="remove" onclick="removeItem(${i})">Remove</button></div>`).join(""):'<p class="note">Your bag is empty.</p>';
+ document.getElementById("cartTotal").textContent=money(cart.reduce((s,x)=>s+x.price*x.qty,0));
+}
+function removeItem(i){cart.splice(i,1);updateCart();}
+function openCart(){updateCart();document.getElementById("cartOverlay").classList.add("show");}
+function closeModal(id){document.getElementById(id).classList.remove("show");}
+function backdropClose(e,id){if(e.target.id===id)closeModal(id);}
+function checkout(){
+ if(!cart.length){alert("Your bag is empty.");return;}
+ const name=document.getElementById("customerName").value.trim();
+ const address=document.getElementById("customerAddress").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ if(!name||!address||!phone){alert("Please enter your name, delivery address and phone number.");return;}
+ const lines=cart.map(x=>`• ${x.name} | ${x.color} | ${x.size} | Qty: ${x.qty} | ${money(x.price*x.qty)}`).join("\n");
+ const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+ const message=`Hello Lévana! I would like to place an order:\n\n${lines}\n\nTotal: ${money(total)}\n\nName: ${name}\nAddress: ${address}\nPhone: ${phone}`;
+ window.open("https://wa.me/201275485332?text="+encodeURIComponent(message),"_blank");
+}
+document.getElementById("year").textContent=new Date().getFullYear();
+renderProducts();updateCart();
+</script>
+</body></html>
