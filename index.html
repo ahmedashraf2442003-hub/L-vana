@@ -169,7 +169,7 @@ function checkout(){
  const lines=cart.map(x=>`• ${x.name} | ${x.color} | ${x.size} | Qty: ${x.qty} | ${money(x.price*x.qty)}`).join("\n");
  const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
  const message=`Hello Lévana! I would like to place an order:\n\n${lines}\n\nTotal: ${money(total)}\n\nName: ${name}\nAddress: ${address}\nPhone: ${phone}`;
- window.open("https://wa.me/201275485332?text="+encodeURIComponent(message),"_blank");
+ window.open("https://wa.me/201200793027?text="+encodeURIComponent(message),"_blank");
 }
 document.getElementById("year").textContent=new Date().getFullYear();
 renderProducts();updateCart();
